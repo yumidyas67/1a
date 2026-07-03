@@ -1,0 +1,294 @@
+/* ==========================================================================
+   1. VARIÁVEIS E DESIGN SYSTEM (Altere as cores e o grid aqui)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores (Tema Azul) */
+    --primary: #0056b3;
+    --primary-light: #e6f0fa;
+    --primary-dark: #003366;
+    --secondary: #0080ff;
+    --text-color: #333333;
+    --bg-color: #ffffff;
+    --bg-alt: #f4f7fa;
+    --border-color: #cccccc;
+
+    /* Espaçamentos e Arredondamentos */
+    --padding-sm: 0.5rem;
+    --padding-md: 1rem;
+    --padding-lg: 2rem;
+    --radius: 8px;
+    --transition: all 0.3s ease;
+
+    /* Base de Fonte para cálculo de escala */
+    font-size: 16px;
+}
+
+/* Modo de Alto Contraste (Sobrescreve as variáveis do :root) */
+body.high-contrast {
+    --primary: #ffff00;
+    --primary-light: #000000;
+    --primary-dark: #ffffff;
+    --secondary: #ffff00;
+    --text-color: #ffffff;
+    --bg-color: #000000;
+    --bg-alt: #121212;
+    --border-color: #ffffff;
+}
+
+/* ==========================================================================
+   2. RESETS E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ==========================================================================
+   3. BARRA DE ACESSIBILIDADE E HEADER
+   ========================================================================== */
+.accessibility-bar {
+    background-color: var(--primary-dark);
+    padding: var(--padding-sm) var(--padding-md);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.accessibility-bar button {
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    font-weight: bold;
+}
+
+.main-header {
+    background-color: var(--primary);
+    color: #fff;
+    padding: var(--padding-md);
+}
+
+body.high-contrast .main-header {
+    background-color: var(--bg-color);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+body.high-contrast .nav-links a {
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   4. LAYOUTS E SEÇÕES (MOBILE-FIRST)
+   ========================================================================== */
+.hero-section {
+    background-color: var(--primary-light);
+    padding: var(--padding-lg) var(--padding-md);
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    margin: var(--padding-lg) 0;
+    color: var(--primary-dark);
+}
+
+body.high-contrast .section-title {
+    color: var(--text-color);
+}
+
+/* GRID RESPONSIVO: Padrão Mobile (1 coluna) */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: var(--padding-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--bg-alt);
+    border: 1px solid var(--border-color);
+    padding: var(--padding-md);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   5. COMPONENTE: CARROSSEL
+   ========================================================================== */
+.carousel-section {
+    background-color: var(--bg-alt);
+    padding: var(--padding-lg) var(--padding-md);
+}
+
+.carousel {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    list-style: none;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: var(--padding-lg);
+    text-align: center;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.carousel-nav {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.carousel-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    pointer-events: auto;
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   6. COMPONENTE: ACORDEÃO (EXPANDABLES)
+   ========================================================================== */
+.accordion-container {
+    max-width: 800px;
+    margin: 0 auto var(--padding-lg);
+    padding: 0 var(--padding-md);
+}
+
+.accordion-item {
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    background-color: var(--bg-alt);
+    color: var(--text-color);
+    text-align: left;
+    padding: var(--padding-md);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-header:focus {
+    outline: 2px solid var(--secondary);
+}
+
+.accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background-color: var(--bg-color);
+}
+
+.accordion-panel div {
+    padding: var(--padding-md);
+}
+
+/* ==========================================================================
+   7. ANIMAÇÕES (SCROLL REVEAL EFFECT)
+   ========================================================================== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+.main-footer {
+    background-color: var(--primary-dark);
+    color: #fff;
+    text-align: center;
+    padding: var(--padding-md);
+    margin-top: var(--padding-lg);
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES (Media-Queries para Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+    /* Customização do Grid para telas maiores */
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

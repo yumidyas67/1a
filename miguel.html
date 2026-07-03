@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Acessível - Tema Azul</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sr-only">
+        <a href="#conteudo-principal">Ir para o conteúdo principal</a>
+    </div>
+
+    <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">🌓 Alto Contraste</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho da fonte">A+</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">PortalAzul</div>
+            <nav aria-label="Navegação Principal">
+                <ul class="nav-links">
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#faq">Dúvidas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+        
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-content scroll-reveal">
+                <h1 id="hero-title">Soluções Digitais Modernas</h1>
+                <p>Experiências acessíveis, dinâmicas e focadas na usabilidade do usuário.</p>
+            </div>
+        </section>
+
+        <section id="servicos" class="services-section" aria-labelledby="services-title">
+            <h2 id="services-title" class="section-title scroll-reveal">Nossos Serviços</h2>
+            <div id="services-grid" class="services-grid scroll-reveal">
+                </div>
+        </section>
+
+        <section class="carousel-section" aria-label="Depoimentos e Destaques">
+            <div class="carousel scroll-reveal">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track" id="carousel-track">
+                        </ul>
+                </div>
+                <div class="carousel-nav" role="group" aria-label="Controles do carrossel">
+                    <button class="carousel-btn btn-prev" id="car-prev" aria-label="Slide anterior">❮</button>
+                    <button class="carousel-btn btn-next" id="car-next" aria-label="Próximo slide">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title scroll-reveal">Perguntas Frequentes</h2>
+            <div id="faq-accordion" class="accordion-container scroll-reveal">
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 PortalAzul. Todos os direitos reservados. Desenvolvido com foco em acessibilidade.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
